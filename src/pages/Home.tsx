@@ -12,11 +12,12 @@ import { Seo } from "@/components/ui/Seo";
 import { useContent } from "@/i18n/locale-context";
 import { chatDisponible } from "@/lib/chatWidget";
 
-/** Secciones de la portada, en el orden en que aparecen. */
+/** Secciones de la portada, en el orden en que aparecen. El agente va justo
+ *  después del hero: es el CTA principal y el proyecto que mejor me presenta. */
 const secciones: { id: string; Componente: ComponentType }[] = [
+  ...(chatDisponible ? [{ id: "agente", Componente: AgentSection }] : []),
   { id: "sobre-mi", Componente: About },
   { id: "proyectos", Componente: Projects },
-  ...(chatDisponible ? [{ id: "agente", Componente: AgentSection }] : []),
   { id: "stack", Componente: Stack },
   { id: "trayectoria", Componente: Timeline },
   { id: "ahora", Componente: Now },

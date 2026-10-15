@@ -33,9 +33,9 @@ export const en = {
   nav: {
     monograma: "VP",
     items: [
+      { href: "#agente", label: "Agent", requiereChat: true },
       { href: "#sobre-mi", label: "About" },
       { href: "#proyectos", label: "Projects" },
-      { href: "#agente", label: "Agent", requiereChat: true },
       { href: "#stack", label: "Stack" },
       { href: "#trayectoria", label: "Experience" },
     ],
@@ -63,7 +63,6 @@ export const en = {
       "A RAG agent that answers from my own profile: experience, projects, stack and how I work. It's a multi-tenant RAG system I designed and deployed on my own server.",
     aviso: "It can make mistakes. For anything important, write to me directly.",
     enlace: "How it's built",
-    enlaceEsquema: "How it works",
     modoTecnico: {
       titulo: "See inside.",
       texto:
@@ -112,7 +111,6 @@ export const en = {
       },
     },
     esquema: {
-      etiqueta: "How it works",
       titulo: "What happens when you ask",
       subtitulo: {
         antes:
@@ -172,55 +170,16 @@ export const en = {
           "answers only from its knowledge base",
         ],
       },
-      usos: {
-        etiqueta: "What it's for",
-        titulo: "One system, many uses",
-        destacado: {
-          indicador: "Live on this site",
-          titulo: "This portfolio's assistant",
-          descripcion:
-            "Answers about my experience, projects, stack and way of working, with sources for every answer.",
-          ejemplo: "Has he worked with pgvector?",
-          boton: "Try it in the chat",
-        },
-        otrosTitulo: "Other uses of the same system",
-        otros: [
-          {
-            id: "soporte",
-            titulo: "Customer support",
-            ejemplo: "Do you ship to the Canary Islands?",
-            descripcion: "Answers from the business's FAQ and policies.",
-          },
-          {
-            id: "captacion",
-            titulo: "Lead capture",
-            ejemplo: "I'd like a quote",
-            descripcion: "Asks for name, email and need, and records it without duplicates.",
-          },
-          {
-            id: "derivacion",
-            titulo: "Human handoff",
-            ejemplo: "I want to talk to someone",
-            descripcion: "Hands the case to a person, with a summary.",
-          },
-          {
-            id: "documentacion",
-            titulo: "Internal docs",
-            ejemplo: "How do I request time off?",
-            descripcion: "Searches company manuals and cites the source.",
-          },
+      multitenant: {
+        titulo: "Multi-tenant",
+        descripcion:
+          "One API serves several clients, each with its own knowledge base, configuration, limits and allowed domains, isolated from each other.",
+        api: "API",
+        inquilinos: [
+          { id: "victor", nombre: "Portfolio · victor", estado: "Active", activo: true },
+          { id: "tienda", nombre: "Online store", estado: "Example", activo: false },
+          { id: "clinica", nombre: "Clinic", estado: "Example", activo: false },
         ],
-        multitenant: {
-          titulo: "Multi-tenant",
-          descripcion:
-            "One API serves several clients, each with its own knowledge base, configuration, limits and allowed domains, isolated from each other.",
-          api: "API",
-          inquilinos: [
-            { id: "victor", nombre: "Portfolio · victor", estado: "Active", activo: true },
-            { id: "tienda", nombre: "Online store", estado: "Example", activo: false },
-            { id: "clinica", nombre: "Clinic", estado: "Example", activo: false },
-          ],
-        },
       },
     },
   },
@@ -726,6 +685,7 @@ export const en = {
           },
         ],
       },
+      mostrarEsquema: true,
       volver: "Back to projects",
     },
   },

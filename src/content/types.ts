@@ -160,13 +160,17 @@ export interface CasoDeEstudio {
     intro: string;
     items: ResultadoMedible[];
   };
+  /** Pinta el esquema del agente (agente.esquema) entre la arquitectura y las
+   *  decisiones técnicas. */
+  mostrarEsquema?: boolean;
   volver: string;
 }
 
 /* --------------------------------------------------------------------------
-   Esquema de la sección Agente
+   Esquema del agente (qué pasa con una pregunta)
    --------------------------------------------------------------------------
-   El componente elige icono y bloque de ejemplo por `id`. */
+   Se pinta en el caso de estudio del chatbot. El componente elige icono y
+   bloque de ejemplo por `id`. */
 
 export interface PasoEsquema {
   id: "pregunta" | "entiende" | "busca" | "responde";
@@ -178,15 +182,7 @@ export interface PasoEsquema {
   metrica?: string;
 }
 
-export interface UsoEsquema {
-  id: "soporte" | "captacion" | "derivacion" | "documentacion";
-  titulo: string;
-  ejemplo: string;
-  descripcion: string;
-}
-
 export interface EsquemaAgente {
-  etiqueta: string;
   titulo: string;
   /** El subtítulo cita la pregunta del turno, que se pinta aparte con
    *  lang="es": aquí va lo que la rodea, comillas incluidas. */
@@ -206,24 +202,11 @@ export interface EsquemaAgente {
     titulo: string;
     items: string[];
   };
-  usos: {
-    etiqueta: string;
+  multitenant: {
     titulo: string;
-    destacado: {
-      indicador: string;
-      titulo: string;
-      descripcion: string;
-      ejemplo: string;
-      boton: string;
-    };
-    otrosTitulo: string;
-    otros: UsoEsquema[];
-    multitenant: {
-      titulo: string;
-      descripcion: string;
-      api: string;
-      inquilinos: { id: string; nombre: string; estado: string; activo: boolean }[];
-    };
+    descripcion: string;
+    api: string;
+    inquilinos: { id: string; nombre: string; estado: string; activo: boolean }[];
   };
 }
 
@@ -282,8 +265,6 @@ export interface SiteContent {
     intro: string;
     aviso: string;
     enlace: string;
-    /** Salto al esquema de debajo del chat. */
-    enlaceEsquema: string;
     /** CTA de la columna de texto que enciende el modo técnico del widget.
      *  Solo se pinta si el widget lo permite. */
     modoTecnico: {

@@ -33,9 +33,9 @@ export const es = {
   nav: {
     monograma: "VP",
     items: [
+      { href: "#agente", label: "Agente", requiereChat: true },
       { href: "#sobre-mi", label: "Quién soy" },
       { href: "#proyectos", label: "Proyectos" },
-      { href: "#agente", label: "Agente", requiereChat: true },
       { href: "#stack", label: "Stack" },
       { href: "#trayectoria", label: "Trayectoria" },
     ],
@@ -63,7 +63,6 @@ export const es = {
       "Un agente RAG que responde con la información de mi perfil: experiencia, proyectos, stack y forma de trabajar. Es un sistema RAG multi-tenant que he diseñado y desplegado en mi propio servidor.",
     aviso: "Puede equivocarse. Para lo importante, escríbeme directamente.",
     enlace: "Cómo está hecho",
-    enlaceEsquema: "Cómo funciona",
     modoTecnico: {
       titulo: "Míralo por dentro.",
       texto:
@@ -113,7 +112,6 @@ export const es = {
       },
     },
     esquema: {
-      etiqueta: "Cómo funciona",
       titulo: "Qué pasa cuando le preguntas",
       subtitulo: {
         antes:
@@ -173,55 +171,16 @@ export const es = {
           "solo responde con su base de conocimiento",
         ],
       },
-      usos: {
-        etiqueta: "Para qué sirve",
-        titulo: "Un sistema, muchos usos",
-        destacado: {
-          indicador: "En vivo en esta web",
-          titulo: "Asistente de este portfolio",
-          descripcion:
-            "Responde sobre mi experiencia, proyectos, stack y forma de trabajar, con las fuentes de cada respuesta.",
-          ejemplo: "¿Ha trabajado con pgvector?",
-          boton: "Pruébalo en el chat",
-        },
-        otrosTitulo: "Otras aplicaciones del mismo sistema",
-        otros: [
-          {
-            id: "soporte",
-            titulo: "Atención al cliente",
-            ejemplo: "¿Hacéis envíos a Canarias?",
-            descripcion: "Contesta desde las FAQ y políticas del negocio.",
-          },
-          {
-            id: "captacion",
-            titulo: "Captación de contactos",
-            ejemplo: "Quiero un presupuesto",
-            descripcion: "Pide nombre, email y necesidad, y lo registra sin duplicados.",
-          },
-          {
-            id: "derivacion",
-            titulo: "Derivación a una persona",
-            ejemplo: "Quiero hablar con alguien",
-            descripcion: "Deja el caso preparado para un humano, con un resumen.",
-          },
-          {
-            id: "documentacion",
-            titulo: "Documentación interna",
-            ejemplo: "¿Cómo se piden las vacaciones?",
-            descripcion: "Busca en los manuales de la empresa y cita la fuente.",
-          },
+      multitenant: {
+        titulo: "Multi-tenant",
+        descripcion:
+          "Una sola API sirve a varios clientes, cada uno con su base de conocimiento, su configuración, sus límites y sus dominios permitidos, aislados entre sí.",
+        api: "API",
+        inquilinos: [
+          { id: "victor", nombre: "Portfolio · victor", estado: "Activo", activo: true },
+          { id: "tienda", nombre: "Tienda online", estado: "Ejemplo", activo: false },
+          { id: "clinica", nombre: "Clínica", estado: "Ejemplo", activo: false },
         ],
-        multitenant: {
-          titulo: "Multi-tenant",
-          descripcion:
-            "Una sola API sirve a varios clientes, cada uno con su base de conocimiento, su configuración, sus límites y sus dominios permitidos, aislados entre sí.",
-          api: "API",
-          inquilinos: [
-            { id: "victor", nombre: "Portfolio · victor", estado: "Activo", activo: true },
-            { id: "tienda", nombre: "Tienda online", estado: "Ejemplo", activo: false },
-            { id: "clinica", nombre: "Clínica", estado: "Ejemplo", activo: false },
-          ],
-        },
       },
     },
   },
@@ -730,6 +689,7 @@ export const es = {
           },
         ],
       },
+      mostrarEsquema: true,
       volver: "Volver a proyectos",
     },
   },

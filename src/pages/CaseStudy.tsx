@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 
 import { ArchitectureDiagram } from "@/case-studies/chatbot-rag/ArchitectureDiagram";
 import { Container } from "@/components/layout/Container";
+import { EsquemaAgente } from "@/components/sections/EsquemaAgente";
 import { Chip } from "@/components/ui/Chip";
 import { IconoFlecha } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
@@ -44,7 +45,7 @@ export function CaseStudy() {
           <Reveal>
             <Link
               to="/#proyectos"
-              className="label-mono inline-flex items-center gap-2 transition-colors duration-(--duration-fast) hover:text-text"
+              className="label-mono area-tactil inline-flex items-center gap-2 transition-colors duration-(--duration-fast) hover:text-text"
             >
               <IconoFlecha className="rotate-180" />
               {caso.volver}
@@ -120,6 +121,17 @@ export function CaseStudy() {
           </div>
         </Container>
       </section>
+
+      {/* Qué pasa con una pregunta (solo en los casos que lo piden) */}
+      {caso.mostrarEsquema && (
+        <section className="border-t border-hairline">
+          <Container>
+            <div className="py-[var(--section-y)]">
+              <EsquemaAgente />
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* Decisiones técnicas */}
       <section className="border-t border-hairline">
@@ -203,7 +215,7 @@ export function CaseStudy() {
             <Reveal retardo={200}>
               <Link
                 to="/#proyectos"
-                className="mt-14 inline-flex items-center gap-2 text-small text-text-muted transition-colors duration-(--duration-fast) hover:text-text"
+                className="area-tactil mt-14 inline-flex items-center gap-2 text-small text-text-muted transition-colors duration-(--duration-fast) hover:text-text"
               >
                 <IconoFlecha className="rotate-180" />
                 {caso.volver}

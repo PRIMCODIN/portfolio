@@ -1,16 +1,8 @@
-import {
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type MouseEvent,
-} from "react";
+import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { useContent, useLocale } from "@/i18n/locale-context";
-import { IconoFlecha } from "@/components/ui/icons";
 import {
   acoplarChat,
   activarModoTecnico,
@@ -22,9 +14,8 @@ import {
   suscribirInspector,
 } from "@/lib/chatWidget";
 import { cn } from "@/lib/cn";
-import { EsquemaAgente, ID_ESQUEMA } from "./EsquemaAgente";
 import { InspectorTurno } from "./InspectorTurno";
-import { CLASES_ENLACE_TARJETA as CLASES_ENLACE, EnlaceTarjeta } from "./Projects";
+import { EnlaceTarjeta } from "./Projects";
 
 type Estado = "cargando" | "listo" | "error";
 
@@ -98,7 +89,6 @@ function CtaModoTecnico({ activo, alActivar }: { activo: boolean; alActivar: () 
 export function AgentSection() {
   const { agente } = useContent();
   const { locale } = useLocale();
-  const seccion = useRef<HTMLElement>(null);
   const chat = useRef<HTMLDivElement>(null);
   const hueco = useRef<HTMLDivElement>(null);
   const [estado, setEstado] = useState<Estado>("cargando");
@@ -142,13 +132,6 @@ export function AgentSection() {
     };
   }, []);
 
-  /** Botón del esquema: vuelve al chat y, si el widget lo permite, enfoca su
-   *  campo de texto. focus() usa preventScroll, así que no corta el scroll. */
-  const probarChat = () => {
-    seccion.current?.scrollIntoView({ behavior: comportamientoScroll(), block: "start" });
-    window.atril?.focus?.();
-  };
-
   /** CTA del modo técnico. Desde lg la columna pasa sola al inspector; por
    *  debajo, el chat queda debajo del texto y hay que llevar la vista a él. */
   const encenderModoTecnico = () => {
@@ -158,17 +141,8 @@ export function AgentSection() {
     }
   };
 
-  /** Enlace al esquema: sin tocar el hash, que ScrollManager recolocaría. */
-  const irAlEsquema = (evento: MouseEvent<HTMLAnchorElement>) => {
-    const destino = document.getElementById(ID_ESQUEMA);
-    if (!destino) return;
-    evento.preventDefault();
-    destino.scrollIntoView({ behavior: comportamientoScroll(), block: "start" });
-  };
-
   return (
     <section
-      ref={seccion}
       id="agente"
       className="scroll-mt-[var(--header-h)] border-t border-hairline"
       aria-labelledby="agente-titulo"
@@ -195,10 +169,6 @@ export function AgentSection() {
                   <p className="mt-5 max-w-[52ch] text-small text-text-muted">{agente.aviso}</p>
                   <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
                     <EnlaceTarjeta to="/proyectos/chatbot-rag">{agente.enlace}</EnlaceTarjeta>
-                    <a href={`#${ID_ESQUEMA}`} onClick={irAlEsquema} className={CLASES_ENLACE}>
-                      {agente.enlaceEsquema}
-                      <IconoFlecha className="rotate-90 opacity-70" />
-                    </a>
                   </div>
                 </div>
 
@@ -256,8 +226,6 @@ export function AgentSection() {
             </div>
           </div>
         </div>
-
-        <EsquemaAgente alProbar={probarChat} />
       </Container>
     </section>
   );

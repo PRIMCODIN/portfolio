@@ -1,21 +1,16 @@
 import type { ComponentType } from "react";
 
-import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import {
-  IconoAuriculares,
   IconoBocadillo,
   IconoDestello,
   IconoEscudo,
   IconoFlecha,
-  IconoLibro,
   IconoLupa,
-  IconoPersonaMas,
-  IconoTraspaso,
   IconoVector,
 } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
-import type { EsquemaAgente as Textos, PasoEsquema, UsoEsquema } from "@/content/types";
+import type { EsquemaAgente as Textos, PasoEsquema } from "@/content/types";
 import { useContent } from "@/i18n/locale-context";
 import { cn } from "@/lib/cn";
 
@@ -27,17 +22,6 @@ const ICONOS_PASO: Record<PasoEsquema["id"], Icono> = {
   busca: IconoLupa,
   responde: IconoDestello,
 };
-
-const ICONOS_USO: Record<UsoEsquema["id"], Icono> = {
-  soporte: IconoAuriculares,
-  captacion: IconoPersonaMas,
-  derivacion: IconoTraspaso,
-  documentacion: IconoLibro,
-};
-
-/** Titular de cada mitad del esquema: un escalón por debajo del h2. */
-const TITULO_BLOQUE =
-  "mt-3 text-[clamp(1.375rem,2.4vw,1.75rem)] leading-tight font-semibold tracking-[-0.015em]";
 
 /** Bocadillo de quien pregunta, como en el chat. */
 const BURBUJA_USUARIO =
@@ -134,7 +118,7 @@ function Paso({
           <CirculoIcono icono={icono} className="hidden lg:flex" />
         </div>
 
-        <h4 className="mt-3 text-h3">{paso.titulo}</h4>
+        <h3 className="mt-3 text-h3">{paso.titulo}</h3>
         <p className="mt-2 text-small text-text-muted">{paso.descripcion}</p>
         <Chip className="mt-4 self-start">{paso.tecnica}</Chip>
 
@@ -160,11 +144,11 @@ function Paso({
   );
 }
 
-function Multitenant({ textos }: { textos: Textos["usos"]["multitenant"] }) {
+function Multitenant({ textos }: { textos: Textos["multitenant"] }) {
   return (
-    <div className="mt-12 grid gap-8 rounded-card border border-border p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+    <div className="grid gap-8 rounded-card border border-border p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-12">
       <div className="lg:col-span-5">
-        <h4 className="text-h3">{textos.titulo}</h4>
+        <h3 className="text-h3">{textos.titulo}</h3>
         <p className="mt-3 max-w-[52ch] text-small text-text-muted">{textos.descripcion}</p>
       </div>
 
@@ -206,28 +190,22 @@ function Multitenant({ textos }: { textos: Textos["usos"]["multitenant"] }) {
   );
 }
 
-/** Ancla estable del esquema, para el enlace «Cómo funciona» de la sección. */
-export const ID_ESQUEMA = "como-funciona";
-
 /**
- * Esquema estático bajo el chat: qué pasa con una pregunta, con los datos de
- * un turno real, y para qué más sirve el mismo sistema. Solo el botón es
- * interactivo; flechas, líneas y conectores son decorativos.
+ * Esquema estático del caso de estudio del chatbot: qué pasa con una pregunta,
+ * con los datos de un turno real, sus límites y el modelo multi-tenant. Todo
+ * es decorativo salvo el texto: flechas, líneas y conectores llevan
+ * aria-hidden. Va dentro de una <section> del caso de estudio, que pone el
+ * contenedor y el espaciado vertical.
  */
-export function EsquemaAgente({ alProbar }: { alProbar: () => void }) {
+export function EsquemaAgente() {
   const textos = useContent().agente.esquema;
-  const { usos } = textos;
 
   return (
-    <div
-      id={ID_ESQUEMA}
-      className="scroll-mt-[var(--header-h)] pt-12 pb-[var(--section-y)] lg:pt-16"
-    >
+    <div id="como-funciona" className="scroll-mt-[var(--header-h)]">
       <Reveal>
         <header className="max-w-[64ch]">
-          <p className="label-mono">{textos.etiqueta}</p>
-          <h3 className={TITULO_BLOQUE}>{textos.titulo}</h3>
-          <p className="mt-4 text-text-muted">
+          <h2 className="text-h2">{textos.titulo}</h2>
+          <p className="mt-6 text-text-muted">
             {textos.subtitulo.antes}
             <span lang="es">{textos.turno.pregunta}</span>
             {textos.subtitulo.despues}
@@ -235,7 +213,7 @@ export function EsquemaAgente({ alProbar }: { alProbar: () => void }) {
         </header>
       </Reveal>
 
-      <ol className="mt-10 lg:grid lg:grid-cols-4 lg:gap-8">
+      <ol className="mt-12 lg:grid lg:grid-cols-4 lg:gap-8">
         {textos.pasos.map((paso, indice) => (
           <Paso
             key={paso.id}
@@ -251,7 +229,7 @@ export function EsquemaAgente({ alProbar }: { alProbar: () => void }) {
         <div className="flex flex-col gap-3 rounded-card border border-dashed border-border p-5 sm:flex-row sm:items-center sm:gap-5">
           <CirculoIcono icono={IconoEscudo} />
           <div className="min-w-0">
-            <h4 className="font-medium">{textos.limites.titulo}</h4>
+            <h3 className="font-medium">{textos.limites.titulo}</h3>
             <ul className="mt-1 flex flex-col text-small text-text-muted sm:flex-row sm:flex-wrap">
               {textos.limites.items.map((item, indice) => (
                 <li key={item}>
@@ -268,44 +246,8 @@ export function EsquemaAgente({ alProbar }: { alProbar: () => void }) {
         </div>
       </Reveal>
 
-      <Reveal className="mt-20 lg:mt-24">
-        <header className="max-w-[64ch]">
-          <p className="label-mono">{usos.etiqueta}</p>
-          <h3 className={TITULO_BLOQUE}>{usos.titulo}</h3>
-        </header>
-
-        <article className="mt-8 grid gap-6 rounded-card border border-[color-mix(in_oklab,var(--color-accent)_35%,var(--color-border))] bg-[color-mix(in_oklab,var(--color-accent)_8%,var(--color-surface))] p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <div className="lg:col-span-7">
-            <p className="flex items-center gap-2 font-mono text-mono text-accent uppercase">
-              <span aria-hidden="true" className="size-2 rounded-pill bg-accent" />
-              {usos.destacado.indicador}
-            </p>
-            <h4 className="mt-4 text-h3">{usos.destacado.titulo}</h4>
-            <p className="mt-3 max-w-[52ch] text-text-muted">{usos.destacado.descripcion}</p>
-          </div>
-          <div className="flex flex-col items-start gap-5 lg:col-span-5 lg:items-end">
-            <p className={BURBUJA_USUARIO}>{usos.destacado.ejemplo}</p>
-            <Button variante="primario" onClick={alProbar}>
-              {usos.destacado.boton}
-            </Button>
-          </div>
-        </article>
-
-        <h4 className="mt-12 font-medium">{usos.otrosTitulo}</h4>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {usos.otros.map((uso) => (
-            <li key={uso.id} className="flex flex-col rounded-card border border-border bg-bg p-5">
-              <CirculoIcono icono={ICONOS_USO[uso.id]} />
-              <h5 className="mt-4 font-medium">{uso.titulo}</h5>
-              <p className="mt-3 w-fit max-w-full rounded-card rounded-br-sm border border-hairline bg-bg-subtle px-3 py-1.5 text-small">
-                {uso.ejemplo}
-              </p>
-              <p className="mt-3 text-small text-text-muted">{uso.descripcion}</p>
-            </li>
-          ))}
-        </ul>
-
-        <Multitenant textos={usos.multitenant} />
+      <Reveal className="mt-12">
+        <Multitenant textos={textos.multitenant} />
       </Reveal>
     </div>
   );
