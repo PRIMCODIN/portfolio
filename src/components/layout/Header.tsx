@@ -87,7 +87,7 @@ export function Header() {
               aria-expanded={abierto}
               aria-controls="menu-movil"
               aria-label={abierto ? ui.cerrarMenu : ui.abrirMenu}
-              className="inline-flex size-9 items-center justify-center rounded-pill border border-border text-text-muted transition-colors duration-(--duration-fast) hover:border-text hover:text-text md:hidden"
+              className="area-tactil-boton inline-flex size-9 items-center justify-center rounded-pill border border-border text-text-muted transition-colors duration-(--duration-fast) hover:border-text hover:text-text md:hidden"
             >
               {abierto ? <IconoCerrar /> : <IconoMenu />}
             </button>

@@ -77,7 +77,7 @@ export function Hero() {
                   href={enlace.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1.5 text-small text-text-muted transition-colors duration-(--duration-fast) hover:text-text"
+                  className="area-tactil inline-flex items-center gap-1.5 text-small text-text-muted transition-colors duration-(--duration-fast) hover:text-text"
                 >
                   {enlace.label}
                   <IconoEnlaceExterno className="opacity-70" />

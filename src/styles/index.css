@@ -242,6 +242,30 @@ html[data-theme="dark"] {
   }
 }
 
+/* Áreas táctiles de 44px sin cambiar el aspecto ni mover el layout: un
+   ::after transparente amplía la zona que recibe el toque.
+   - area-tactil: enlaces de texto de una línea (~21px de alto).
+   - area-tactil-boton: botones redondos de 36px (size-9). */
+@utility area-tactil {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.25rem;
+  }
+}
+
+@utility area-tactil-boton {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem;
+  }
+}
+
 /* Halo que late despacio alrededor del CTA principal, con el acento del
    tema (claro u oscuro). Solo para quien no pide reducir el movimiento. */
 @keyframes halo-acento {

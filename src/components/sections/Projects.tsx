@@ -16,7 +16,7 @@ type Textos = SiteContent["proyectos"];
 /** Estilo de los enlaces de pie de tarjeta, para enlaces hermanos que no
  *  pasan por EnlaceTarjeta. */
 export const CLASES_ENLACE_TARJETA =
-  "inline-flex items-center gap-1.5 text-small text-text-muted underline decoration-transparent underline-offset-4 transition-colors duration-(--duration-fast) hover:text-text hover:decoration-current";
+  "area-tactil inline-flex items-center gap-1.5 text-small text-text-muted underline decoration-transparent underline-offset-4 transition-colors duration-(--duration-fast) hover:text-text hover:decoration-current";
 
 export function EnlaceTarjeta({
   href,
