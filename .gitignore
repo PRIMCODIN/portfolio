@@ -19,3 +19,6 @@ capturas-paso4/
 
 # PDFs locales (CV de trabajo), fuera del repo
 docs/*.pdf
+
+# Python (scripts/cv)
+__pycache__/
