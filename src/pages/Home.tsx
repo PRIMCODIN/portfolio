@@ -17,9 +17,9 @@ import { chatDisponible } from "@/lib/chatWidget";
 const secciones: { id: string; Componente: ComponentType }[] = [
   ...(chatDisponible ? [{ id: "agente", Componente: AgentSection }] : []),
   { id: "sobre-mi", Componente: About },
+  { id: "trayectoria", Componente: Timeline },
   { id: "proyectos", Componente: Projects },
   { id: "stack", Componente: Stack },
-  { id: "trayectoria", Componente: Timeline },
   { id: "ahora", Componente: Now },
   { id: "contacto", Componente: Contact },
 ];

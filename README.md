@@ -44,6 +44,15 @@ producción ese bloque no se renderiza**, de modo que ni un marcador ni un dato
 sin verificar llegan nunca a la web publicada. Cuando el dato esté confirmado,
 se sustituye la llamada por el valor real y aparece solo.
 
+### Actualizar el CV
+
+Los textos están en `scripts/cv/contenido.py`. Los dos PDF de `public/` se generan con
+[uv](https://docs.astral.sh/uv/) y el script falla si alguno pasa de una página:
+
+```bash
+uv run scripts/cv/generar.py
+```
+
 ### Añadir un proyecto
 
 Una entrada más en `proyectos.items` de los dos ficheros de contenido:

@@ -7,7 +7,7 @@ import type { SiteContent } from "./types.ts";
 export const en = {
   locale: "en",
 
-  disponibilidad: "Open to opportunities · on-site or hybrid in the Barcelona area",
+  disponibilidad: "Open to opportunities · Barcelona (on-site or hybrid) or remote",
 
   seo: {
     title: "Víctor Prim Romero — Backend developer · Applied AI",
@@ -35,9 +35,9 @@ export const en = {
     items: [
       { href: "#agente", label: "Agent", requiereChat: true },
       { href: "#sobre-mi", label: "About" },
+      { href: "#trayectoria", label: "Experience" },
       { href: "#proyectos", label: "Projects" },
       { href: "#stack", label: "Stack" },
-      { href: "#trayectoria", label: "Experience" },
     ],
     contactar: "Get in touch",
   },
@@ -146,8 +146,8 @@ export const en = {
           titulo: "Answer",
           descripcion:
             "An LLM writes the answer using only what it found, streamed and with sources.",
-          tecnica: "Claude Haiku 4.5",
-          metrica: "first token 1.22 s · total 2.52 s",
+          tecnica: "Claude Haiku 5.5",
+          metrica: "first token 1.22 s · total 2.52 s (measured with Haiku 4.5)",
         },
       ],
       turno: {
@@ -188,7 +188,7 @@ export const en = {
     titulo: "I understand the problem before I code it",
     parrafos: [
       "Before I wrote code I spent years on the other side of the phone and the counter: technical support, casino tables, retail. That teaches you something no course does: how to listen to a badly explained problem, how to stay calm when the person in front of you is not, and how to give an answer that lands the first time.",
-      "Today I study Multiplatform Application Development, did an internship as a backend and AI integration developer at YMRO Technologies, and build my own projects all the way to production. What interests me is the part that holds the product up: data architecture, service orchestration and deployment. And I am still interested in the conversation with whoever is going to use it.",
+      "Today I am the sole developer of the digital area of a real-estate group: I design, build and run its internal systems. I combine that with the second year of a degree in Multiplatform Application Development and with my own projects, taken all the way to production. Before that I did a backend and AI integration internship at YMRO Technologies. What interests me is the part that holds the product up: data architecture, service orchestration and deployment. And I am still interested in the conversation with whoever is going to use it.",
     ],
     datos: [
       { id: "ubicacion", clave: "Location", valor: "Barcelona" },
@@ -196,7 +196,7 @@ export const en = {
       {
         id: "idiomas",
         clave: "Languages",
-        valor: "Native Spanish and Catalan · professional English",
+        valor: "Native Spanish and Catalan · English C1",
       },
       {
         id: "formacion",
@@ -363,6 +363,22 @@ export const en = {
     tituloFormacion: "Education",
     tecnica: [
       {
+        id: "grupo-inmobiliario",
+        puesto: "Applications Developer, Automation & AI",
+        empresa: "Real-estate group",
+        inicio: "October 2026",
+        fin: null,
+        ubicacion: "Barcelona",
+        logros: [
+          "Sole developer of the digital area: I design, build and operate the internal systems end to end.",
+          "Lead-intake REST API: shared-secret authentication, anti-bot checks, per-IP rate limiting and store-before-send, so no lead is lost if the CRM fails.",
+          "Publishing with human approval: a Python microservice in a hardened container and a 40-node n8n workflow that validates, asks for sign-off, publishes keeping the previous version and checks the result.",
+          "Invoice extraction with an LLM: JSON-schema output and deterministic validation. In pilot, on test data.",
+          "Self-hosted server with Docker Compose, PostgreSQL and n8n: one database user per service, no exposed ports, daily backups with a tested restore and an alert if a backup does not arrive.",
+        ],
+        stack: ["Python", "PHP", "n8n", "PostgreSQL", "Docker", "Linux", "Claude"],
+      },
+      {
         id: "chatbot-rag",
         puesto: "Multi-tenant RAG chatbot",
         empresa: "Personal project",
@@ -457,7 +473,7 @@ export const en = {
   ahora: {
     titulo: "What I am on and where I am going",
     parrafos: [
-      "I am looking for my first role as a developer in backend, applied AI or product, on a team where I can see the whole business problem and not just the ticket.",
+      "I am looking for a new role as a developer in backend, applied AI or product, on a team where I can see the whole business problem and not just the ticket.",
       "I want to keep building AI systems that solve real problems and can be measured with data, not with demos.",
     ],
   },
@@ -664,7 +680,8 @@ export const en = {
           {
             id: "eval",
             valor: "17/20",
-            etiqueta: "eval questions with the correct chunk among the top results",
+            etiqueta:
+              "eval questions for the test tenant with the correct chunk among the top four results",
             nota: "Before the embedding model change: 11 out of 20.",
           },
           {

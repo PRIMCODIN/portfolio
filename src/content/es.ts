@@ -7,7 +7,7 @@ import type { SiteContent } from "./types.ts";
 export const es = {
   locale: "es",
 
-  disponibilidad: "Abierto a oportunidades · presencial o híbrido en el área de Barcelona",
+  disponibilidad: "Abierto a oportunidades · Barcelona (presencial o híbrido) o remoto",
 
   seo: {
     title: "Víctor Prim Romero — Desarrollador backend · IA aplicada",
@@ -35,9 +35,9 @@ export const es = {
     items: [
       { href: "#agente", label: "Agente", requiereChat: true },
       { href: "#sobre-mi", label: "Quién soy" },
+      { href: "#trayectoria", label: "Trayectoria" },
       { href: "#proyectos", label: "Proyectos" },
       { href: "#stack", label: "Stack" },
-      { href: "#trayectoria", label: "Trayectoria" },
     ],
     contactar: "Contactar",
   },
@@ -147,8 +147,8 @@ export const es = {
           titulo: "Responde",
           descripcion:
             "Un LLM redacta la respuesta solo con lo encontrado, en streaming y con las fuentes.",
-          tecnica: "Claude Haiku 4.5",
-          metrica: "primer token 1,22 s · total 2,52 s",
+          tecnica: "Claude Haiku 5.5",
+          metrica: "primer token 1,22 s · total 2,52 s (medido con Haiku 4.5)",
         },
       ],
       turno: {
@@ -189,7 +189,7 @@ export const es = {
     titulo: "Entiendo el problema antes de programarlo",
     parrafos: [
       "Antes de escribir código pasé años al otro lado del teléfono y del mostrador: soporte técnico, mesas de casino, tienda. Ahí se aprende algo que no enseña ningún curso: a escuchar un problema mal explicado, a mantener la calma cuando quien tienes delante no la tiene y a devolver una respuesta que se entienda a la primera.",
-      "Hoy estudio Desarrollo de Aplicaciones Multiplataforma, he hecho prácticas como desarrollador backend e integración de IA en YMRO Technologies y construyo proyectos propios que llevo hasta producción. Me interesa la parte que sostiene el producto: la arquitectura de datos, la orquestación de los servicios y el despliegue. Y me sigue interesando la conversación con quien lo va a usar.",
+      "Hoy soy el único desarrollador del área digital de un grupo inmobiliario: diseño, construyo y opero sus sistemas internos. Lo compagino con segundo de Desarrollo de Aplicaciones Multiplataforma y con proyectos propios que llevo hasta producción. Antes hice prácticas de backend e integración de IA en YMRO Technologies. Me interesa la parte que sostiene el producto: la arquitectura de datos, la orquestación de los servicios y el despliegue. Y me sigue interesando la conversación con quien lo va a usar.",
     ],
     datos: [
       { id: "ubicacion", clave: "Ubicación", valor: "Barcelona" },
@@ -197,7 +197,7 @@ export const es = {
       {
         id: "idiomas",
         clave: "Idiomas",
-        valor: "Castellano y catalán nativos · inglés profesional",
+        valor: "Castellano y catalán nativos · inglés C1",
       },
       { id: "formacion", clave: "Formación", valor: "CFGS DAM, 2.º curso" },
     ],
@@ -360,6 +360,22 @@ export const es = {
     tituloFormacion: "Formación",
     tecnica: [
       {
+        id: "grupo-inmobiliario",
+        puesto: "Desarrollador de aplicaciones, automatización e IA",
+        empresa: "Grupo inmobiliario",
+        inicio: "octubre 2026",
+        fin: null,
+        ubicacion: "Barcelona",
+        logros: [
+          "Único desarrollador del área digital: diseño, construyo y opero los sistemas internos de principio a fin.",
+          "API REST de entrada de contactos: autenticación por clave compartida, filtros contra bots, límite de peticiones por IP y guardado antes del envío, para que ningún contacto se pierda si falla el CRM.",
+          "Publicación con aprobación humana: un microservicio en Python en un contenedor endurecido y un flujo de 40 nodos en n8n que valida, pide el visto bueno, publica con copia de la versión anterior y comprueba el resultado.",
+          "Extracción de facturas con un LLM: salida con esquema JSON y validación determinista. En piloto, con datos de prueba.",
+          "Servidor propio con Docker Compose, PostgreSQL y n8n: un usuario de base de datos por servicio, sin puertos expuestos, copia diaria con restauración probada y alerta si la copia no llega.",
+        ],
+        stack: ["Python", "PHP", "n8n", "PostgreSQL", "Docker", "Linux", "Claude"],
+      },
+      {
         id: "chatbot-rag",
         puesto: "Chatbot RAG multi-tenant",
         empresa: "Proyecto propio",
@@ -454,7 +470,7 @@ export const es = {
   ahora: {
     titulo: "En qué estoy y hacia dónde voy",
     parrafos: [
-      "Busco mi primer puesto como desarrollador en backend, IA aplicada o producto, en un equipo donde pueda ver el problema de negocio completo y no solo el ticket.",
+      "Busco un nuevo puesto como desarrollador en backend, IA aplicada o producto, en un equipo donde pueda ver el problema de negocio completo y no solo el ticket.",
       "Quiero seguir construyendo sistemas de IA que resuelvan problemas reales y que se puedan medir con datos, no con demos.",
     ],
   },
@@ -665,7 +681,8 @@ export const es = {
           {
             id: "eval",
             valor: "17/20",
-            etiqueta: "preguntas del eval con el fragmento correcto entre los primeros resultados",
+            etiqueta:
+              "preguntas del eval del tenant de prueba con el fragmento correcto entre los cuatro primeros resultados",
             nota: "Antes del cambio de modelo de embeddings: 11 de 20.",
           },
           {
